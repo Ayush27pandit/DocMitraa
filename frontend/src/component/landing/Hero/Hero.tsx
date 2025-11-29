@@ -72,9 +72,7 @@ function Hero() {
               initial="hidden"
               animate="visible"
               className=" text-center px-32 md:pl-6 flex items-center "
-            >
-              <AvatarComponent />
-            </motion.div>
+            ></motion.div>
           </div>
         </div>
         {/* Hero-image */}

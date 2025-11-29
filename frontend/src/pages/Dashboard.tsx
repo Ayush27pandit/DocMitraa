@@ -6,6 +6,7 @@ import {
   Users,
   TrendingUp,
   Plus,
+  FileText,
 } from "lucide-react";
 
 import {
@@ -46,8 +47,10 @@ import DashboardOverview from "@/component/Dashboard/Dashboard-overview";
 // import {RentAgreement} from "@/component/Dashboard/RentAgreement";
 import InvoiceGen from "@/component/Dashboard/InvoiceGen";
 import FreelanceContract from "@/component/Dashboard/FreelanceContract";
-import History from "@/component/Dashboard/History";
+
 import ContractPage from "@/component/EmployeeHiring/Contract-page";
+import ContractSummarize from "@/component/Dashboard/History";
+import ContractAnalyzer from "@/component/Dashboard/ContractAnalyzer";
 
 // Navigation data
 const data = {
@@ -81,9 +84,14 @@ const data = {
       ],
     },
     {
-      title: "History",
-      url: "history",
+      title: "Contract Summarize",
+      url: "summary",
       icon: Users,
+    },
+    {
+      title: "Contract Analyzer",
+      url: "contract-analyzer",
+      icon: FileText,
     },
   ],
 };
@@ -96,11 +104,19 @@ const routeComponents: Record<string, React.ComponentType> = {
   "invoice-generator": InvoiceGen,
   "client-form": ContractPage,
   "freelance-contract": FreelanceContract,
-  history: History,
+  summary: ContractSummarize,
+  "contract-analyzer": ContractAnalyzer,
 };
 
 // Breadcrumb mapping
-const breadcrumbMap: Record<string, { parent?: string; title: string }> = {};
+const breadcrumbMap: Record<string, { parent?: string; title: string }> = {
+  dashboard: { title: "Dashboard" },
+  "invoice-generator": { title: "Invoice Generator", parent: "Templates" },
+  "client-form": { title: "Client Onboarding Form", parent: "Templates" },
+  "freelance-contract": { title: "Freelance Contract", parent: "Templates" },
+  summary: { title: "Contract Summarize" },
+  "contract-analyzer": { title: "Contract Analyzer" },
+};
 
 function AppSidebar({
   currentRoute,
